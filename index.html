@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Babble Tutorials - Learn App Features</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #7b4fff;
+            --secondary-purple: #9d7aff;
+            --light-purple: #d0c4ff;
+            --dark-purple: #5a30e0;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #212529;
+            --text-gray: #495057;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated gradient background */
+        .babble-gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .babble-gradient-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .babble-circle-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--light-purple) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .babble-circle-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--secondary-purple) 0%, transparent 70%);
+            bottom: -150px;
+            left: -100px;
+            animation-delay: 5s;
+        }
+
+        .babble-circle-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--primary-purple) 0%, transparent 70%);
+            top: 50%;
+            left: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* Noise texture overlay */
+        .babble-noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        .babble-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Glass container effect */
+        .babble-glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated border effect */
+        .babble-glass-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--light-purple), var(--primary-purple), var(--dark-purple));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Header Section */
+        .babble-tutorial-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .babble-tutorial-badge {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-purple);
+            background-color: var(--light-gray);
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin-bottom: 24px;
+        }
+
+        .babble-tutorial-title {
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .babble-tutorial-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search Section */
+        .babble-tutorial-search {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .babble-search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .babble-search-input {
+            width: 100%;
+            padding: 18px 24px;
+            padding-left: 56px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 12px;
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--dark-gray);
+            transition: all 0.3s ease;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .babble-search-input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(123, 79, 255, 0.1);
+        }
+
+        .babble-search-icon {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Tutorial Grid - Two per row */
+        .babble-tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .babble-tutorial-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .babble-tutorial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            border-color: rgba(123, 79, 255, 0.3);
+        }
+
+        .babble-card-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .babble-card-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .babble-card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .babble-card-description {
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .babble-card-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            align-self: flex-start;
+        }
+
+        .babble-card-button:hover {
+            background: var(--dark-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(123, 79, 255, 0.3);
+        }
+
+        .babble-button-icon {
+            margin-left: 8px;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .babble-card-button:hover .babble-button-icon {
+            transform: translateX(4px);
+        }
+
+        /* Coming Soon Section */
+        .babble-coming-soon-container {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .babble-coming-soon-button {
+            display: inline-flex;
+            align-items: center;
+            background: var(--light-gray);
+            color: var(--text-gray);
+            border: 1px solid var(--medium-gray);
+            border-radius: 50px;
+            padding: 14px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: default;
+            transition: all 0.3s ease;
+        }
+
+        .babble-coming-soon-button i {
+            margin-right: 10px;
+            color: var(--primary-purple);
+        }
+
+        /* Full-width download section */
+        .babble-download-section {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--dark-purple) 100%);
+            width: 100%;
+            padding: 80px 20px;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .babble-download-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.2;
+        }
+
+        .babble-download-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .babble-download-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .babble-download-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .babble-download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .babble-download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            color: var(--primary-purple);
+            border: none;
+            border-radius: 10px;
+            padding: 16px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .babble-download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .babble-download-button i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 968px) {
+            .babble-tutorial-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .babble-tutorial-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .babble-tutorial-title {
+                font-size: 2.25rem;
+            }
+            
+            .babble-tutorial-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .babble-container {
+                padding: 40px 20px;
+            }
+            
+            .babble-glass-container {
+                padding: 30px;
+            }
+            
+            .babble-download-title {
+                font-size: 2rem;
+            }
+            
+            .babble-download-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .babble-tutorial-title {
+                font-size: 1.875rem;
+            }
+            
+            .babble-tutorial-badge {
+                font-size: 0.8rem;
+            }
+            
+            .babble-search-input {
+                padding: 16px 20px;
+                padding-left: 48px;
+            }
+            
+            .babble-card-content {
+                padding: 20px;
+            }
+            
+            .babble-download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .babble-download-button {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="babble-gradient-bg">
+        <div class="babble-gradient-circle babble-circle-1"></div>
+        <div class="babble-gradient-circle babble-circle-2"></div>
+        <div class="babble-gradient-circle babble-circle-3"></div>
+    </div>
+    <div class="babble-noise-overlay"></div>
+
+    <main class="babble-container">
+        <div class="babble-glass-container">
+            <header class="babble-tutorial-header">
+                <span class="babble-tutorial-badge">HOW TO TUTORIALS</span>
+                <h1 class="babble-tutorial-title">Learn to access the features on the Babble app without stress.</h1>
+                <p class="babble-tutorial-subtitle">Babble's "How to Tutorials" dives into series of step by step guide to assist you in accessing better its present or upcoming features.</p>
+            </header>
+
+            <section class="babble-tutorial-search">
+                <div class="babble-search-container">
+                    <i class="fas fa-search babble-search-icon"></i>
+                    <input type="text" class="babble-search-input" placeholder="Search for a Tutorial">
+                </div>
+            </section>
+
+            <section class="babble-tutorial-grid">
+                <article class="babble-tutorial-card">
+                    <img class="babble-card-image" src="https://babble-translate.com/wp-content/uploads/2025/11/babble_new-e.png" alt="Booking feature tutorial">
+                    <div class="babble-card-content">
+                        <h3 class="babble-card-title">How to use the Booking feature</h3>
+                        <p class="babble-card-description">Booking a Translator on Babble is easy and only takes a few minutes. Follow these simple steps to get started.</p>
+                        <a href="#" class="babble-card-button">
+                            Learn to do this
+                            <i class="fas fa-arrow-right babble-button-icon"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- <article class="babble-tutorial-card">
+                    <img class="babble-card-image" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Password reset tutorial">
+                    <div class="babble-card-content">
+                        <h3 class="babble-card-title">How to reset your password</h3>
+                        <p class="babble-card-description">If you've forgotten your password, don't worry! You can easily reset it by following these steps.</p>
+                        <a href="#" class="babble-card-button">
+                            Learn to do this
+                            <i class="fas fa-arrow-right babble-button-icon"></i>
+                        </a>
+                    </div>
+                </article> -->
+            </section>
+
+            <div class="babble-coming-soon-container">
+                <div class="babble-coming-soon-button">
+                    <i class="fas fa-clock"></i>
+                    More coming soon
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="babble-download-section">
+        <div class="babble-download-container">
+            <h2 class="babble-download-title">Download the Babble App to Get started</h2>
+            <p class="babble-download-subtitle">Join more than a thousand users today in translating freely.</p>
+            <div class="babble-download-buttons">
+                <button class="babble-download-button">
+                    <i class="fab fa-apple"></i>
+                    Download for iOS
+                </button>
+                <button class="babble-download-button">
+                    <i class="fab fa-google-play"></i>
+                    Download for Android
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Interactive search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.babble-search-input');
+            const tutorialCards = document.querySelectorAll('.babble-tutorial-card');
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                tutorialCards.forEach(card => {
+                    const title = card.querySelector('.babble-card-title').textContent.toLowerCase();
+                    const description = card.querySelector('.babble-card-description').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Add subtle animation on page load
+            tutorialCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+        });
+    </script> 
+</body>
+</html>
